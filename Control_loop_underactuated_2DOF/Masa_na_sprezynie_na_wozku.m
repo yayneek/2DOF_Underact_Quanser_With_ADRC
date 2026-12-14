@@ -6,7 +6,7 @@ dt = 0.01;
 time = t0:dt:tk;
 
 %Parametry układu:
-alfa = deg2rad(30); % - kąt miedzy poziomem a osią sprezyny
+alfa = deg2rad(0); % - kąt miedzy poziomem a osią sprezyny
 m1 = 2;
 m2 = 1;
 c = 5;
@@ -40,7 +40,7 @@ N = 5;
 
 
 for i = 1:length(time)-1
-    func = @(unknowns) Inverse_Dynamics_Masa_na_wozku(unknowns, M(q(:,i)), g(q(:,i), v(:,i)), k(q(:,i), v(:,i)), B, y, ydd, q, v, i, dt, N, alfa);
+    func = @(unknowns) Inverse_Dynamics_Masa_na_wozku(unknowns, M, g, k, B, y, ydd, q, v, i, dt, N, alfa);
     [solution,fval(:,i), exitflag(i)] = fsolve(func, initial_guess, options);
     initial_guess = solution;
     u(:, i+1) = solution(2*n+1:2*n+m);

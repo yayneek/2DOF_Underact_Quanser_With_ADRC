@@ -55,7 +55,7 @@ D = 150;
 
 
 for i = 1:length(time)-1
-    func = @(unknowns) Inverse_Dynamics_Masa_na_wozku(unknowns, M(q_inv(:,i)), g(q_inv(:,i), v_inv(:,i)), k(q_inv(:,i), v_inv(:,i)), B, y, ydd, q_inv, v_inv, i, dt, N, alfa);
+    func = @(unknowns) Inverse_Dynamics_Masa_na_wozku(unknowns, M, g, k, B, y, ydd, q_inv, v_inv, i, dt, N, alfa);
     [solution,fval(:,i), exitflag(i)] = fsolve(func, initial_guess, options);
     initial_guess = solution;
     u_ffw(:, i+1) = solution(2*n+1:2*n+m);
